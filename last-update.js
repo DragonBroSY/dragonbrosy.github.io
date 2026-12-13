@@ -1,5 +1,5 @@
 // Appends "Last updated <time> · <location>" to the page footer, from
-// last-update.json (written by scripts/stamp_update.py and the Log Flight page).
+// last-update.json (written by scripts/stamp_update.py).
 (function () {
   var footer = document.querySelector('footer');
   if (!footer) return;
