@@ -41,7 +41,7 @@
       var href = l[0], page = href.split('#')[0];
       // On the home page, in-page sections jump without reloading.
       if (onHome && href.indexOf('index.html#') === 0) href = href.slice(10);
-      var active = page === here || (l[2] && l[2].indexOf(here) >= 0);
+      var active = l[0].indexOf('#') < 0 && (page === here || (l[2] && l[2].indexOf(here) >= 0));
       return '<a href="' + href + '"' + (active ? ' class="active" aria-current="page"' : '') + '>' + l[1] + '</a>';
     }).join('');
 
