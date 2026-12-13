@@ -1,0 +1,174 @@
+{
+  "title": "Mnemonics — Fundamentals of Instructing",
+  "tasks": [
+    {
+      "id": "a", "code": "I.A", "name": "Effects of Human Behavior and Communication on the Learning Process",
+      "mnemonics": [
+        { "id": "maslow", "name": "Maslow's Hierarchy of Needs", "acronym": "PS BECS", "items": [
+          ["P", "Physiological Needs"], ["S", "Safety and Security"], ["B", "(Love and) Belongingness"],
+          ["E", "(Self)-Esteem"], ["C", "Cognitive and Aesthetic"], ["S", "Self-Actualization"] ] },
+        { "id": "defense", "name": "Defense Mechanisms", "acronym": "DR DR FCPR", "items": [
+          ["D", "Denial"], ["R", "Repression"], ["D", "Displacement"], ["R", "Rationalization"],
+          ["F", "Fantasy"], ["C", "Compensation"], ["P", "Projection"], ["R", "Reaction Formation"] ] },
+        { "id": "emotional", "name": "Learner Emotional Reactions", "acronym": "WIPAA", "items": [
+          ["W", "Worry or lack of interest"], ["I", "Impatience"],
+          ["P", "Physical discomfort, illness, fatigue, and dehydration"], ["A", "Anxiety and stress"],
+          ["A", "Apathy due to inadequate instruction"] ] },
+        { "id": "stress", "name": "Abnormal Reactions to Stress", "acronym": "PRE SIM", "items": [
+          ["P", "Painstaking self-control"], ["R", "Rapid changes in emotions"], ["E", "Extreme over-cooperation"],
+          ["S", "Severe anger"], ["I", "Inappropriate laughter or singing"], ["M", "Marked changes in mood"] ] },
+        { "id": "comm-elements", "name": "Basic Elements of Communication", "acronym": "SSR", "items": [
+          ["S", "Source"], ["S", "Symbols"], ["R", "Receiver"] ] },
+        { "id": "comm-barriers", "name": "Barriers to Effective Communication", "acronym": "COILE", "items": [
+          ["C", "Confusion between the symbol and the symbolized object"], ["O", "Overuse of abstractions"],
+          ["I", "Interference"], ["L", "Lack of common experience"], ["E", "External factors"] ] },
+        { "id": "comm-skills", "name": "Developing Communication Skills", "acronym": "LIQIR", "items": [
+          ["L", "Listening"], ["I", "Instructional Communication"], ["Q", "Questioning"],
+          ["I", "Instructional Enhancement"], ["R", "Role-Playing"] ] }
+      ]
+    },
+    {
+      "id": "b", "code": "I.B", "name": "Learning Process",
+      "mnemonics": [
+        { "id": "theory", "name": "Learning Theory", "acronym": "BICC", "items": [
+          ["B", "Behaviorism"], ["I", "Information Processing Theory"], ["C", "Cognitive Theory"], ["C", "Constructivism"] ] },
+        { "id": "perception", "name": "Factors that Affect Perception", "acronym": "G-STEP", "items": [
+          ["G", "Goals and Values"], ["S", "Self-Concept"], ["T", "Time and Opportunity"],
+          ["E", "Element of Threat"], ["P", "Physical Organism"] ] },
+        { "id": "laws", "name": "The Laws of Learning", "acronym": "REEPIR", "items": [
+          ["R", "Readiness"], ["E", "Exercise"], ["E", "Effect"], ["P", "Primacy"], ["I", "Intensity"], ["R", "Recency"] ] },
+        { "id": "knowledge", "name": "Acquiring Knowledge", "acronym": "MUC", "items": [
+          ["M", "Memorization"], ["U", "Understanding"], ["C", "Concept Learning"] ] },
+        { "id": "domains", "name": "Domains of Learning", "acronym": "CAP", "items": [
+          ["C", "Cognitive"], ["A", "Affective"], ["P", "Psychomotor"] ] },
+        { "id": "cognitive", "name": "Cognitive Domain", "acronym": "RUAC", "items": [
+          ["R", "Rote"], ["U", "Understanding"], ["A", "Application"], ["C", "Correlation"] ] },
+        { "id": "affective", "name": "Affective Domain", "acronym": "ARVOI", "items": [
+          ["A", "Awareness"], ["R", "Response"], ["V", "Value"], ["O", "Organizing"], ["I", "Integration"] ] },
+        { "id": "psychomotor", "name": "Psychomotor Domain", "acronym": "OIPH", "items": [
+          ["O", "Observation"], ["I", "Imitation"], ["P", "Practice"], ["H", "Habit"] ] },
+        { "id": "skill", "name": "Acquiring Skill Knowledge", "acronym": "CAA", "items": [
+          ["C", "Cognitive Stage"], ["A", "Association Stage"], ["A", "Automatic Response Stage"] ] },
+        { "id": "characteristics", "name": "Characteristics of Learning", "acronym": "PEAM", "items": [
+          ["P", "Purposeful"], ["E", "Experience"], ["A", "Active Process"], ["M", "Multifaceted"] ] },
+        { "id": "practice", "name": "Types of Practice", "acronym": "DBR", "items": [
+          ["D", "Deliberate"], ["B", "Blocked"], ["R", "Random"] ] },
+        { "id": "sbt", "name": "Scenario Based Training", "acronym": "HIC", "items": [
+          ["H", "Has a clear set of objectives"], ["I", "Is tailored to the needs of the learner"],
+          ["C", "Capitalizes on the subtle differences of the local environment"] ] },
+        { "id": "errors", "name": "Reducing Errors", "acronym": "DR CULT", "items": [
+          ["D", "Developing Routines"], ["R", "Raising Awareness"], ["C", "Checking for Errors"],
+          ["U", "Using Reminders"], ["L", "Learning and Practicing"], ["T", "Taking Time"] ] },
+        { "id": "memory", "name": "Types of Memory", "acronym": "SSL", "items": [
+          ["S", "Sensory"], ["S", "Short-Term"], ["L", "Long-Term"] ] },
+        { "id": "forgetting", "name": "Forgetting", "acronym": "RIFRS", "items": [
+          ["R", "Retrieval Failure"], ["I", "Interference"], ["F", "Fading"], ["R", "Repression"], ["S", "Suppression"] ] },
+        { "id": "retention", "name": "Retention of Learning", "acronym": "MR LAMP", "items": [
+          ["M", "Meaningful repetition aids recall"], ["R", "Recall is prompted by association"],
+          ["L", "Learning with all senses is most effective"], ["A", "(Favorable) attitudes aid retention"],
+          ["M", "Mnemonics"], ["P", "Praise stimulates remembering"] ] }
+      ]
+    },
+    {
+      "id": "c", "code": "I.C", "name": "Course Development, Lesson Plans, and Classroom Training Techniques",
+      "mnemonics": [
+        { "id": "teaching-skills", "name": "Essential Teaching Skills", "acronym": "PAMS", "items": [
+          ["P", "People Skills"], ["A", "Assessment Skills"], ["M", "Management Skills"], ["S", "Subject Matter Expertise"] ] },
+        { "id": "lesson-plan", "name": "Essential Parts of a Lesson Plan", "acronym": "OEEILC", "items": [
+          ["O", "Objective"], ["E", "Elements"], ["E", "Equipment"], ["I", "Instructor's Actions"],
+          ["L", "Learner's Actions"], ["C", "Completion Standards"] ] },
+        { "id": "organization", "name": "Organization of Material", "acronym": "IDC", "items": [
+          ["I", "Introduction"], ["D", "Development"], ["C", "Conclusion"] ] },
+        { "id": "introduction", "name": "Introduction", "acronym": "AMO", "items": [
+          ["A", "Attention"], ["M", "Motivation"], ["O", "Overview"] ] },
+        { "id": "delivery", "name": "Training Delivery Methods", "acronym": "LGCDD", "items": [
+          ["L", "Lecture"], ["G", "Guided Discussion"], ["C", "Cooperative or Group Learning"],
+          ["D", "Demonstration/Performance Method"], ["D", "Drill and Practice"] ] },
+        { "id": "lectures", "name": "Types of Lectures", "acronym": "IBFIT", "items": [
+          ["I", "Illustrated Talk"], ["B", "Briefing"], ["F", "Formal"], ["I", "Informal"], ["T", "Teaching"] ] },
+        { "id": "questions", "name": "Characteristics of Effective Questions", "acronym": "HICS RR", "items": [
+          ["H", "Has a specific purpose"], ["I", "Is clear in meaning"], ["C", "Contains a single idea"],
+          ["S", "Stimulates thought"], ["R", "Requires definite answers"], ["R", "Relates to previously covered information"] ] },
+        { "id": "demo-perf", "name": "Demonstration-Performance Method", "acronym": "EDLIE", "items": [
+          ["E", "Explanation"], ["D", "Demonstration"], ["L", "Learner Performs"], ["I", "Instructor Supervises"], ["E", "Evaluation"] ] },
+        { "id": "aids", "name": "Guidelines for Effective Instructional Aids", "acronym": "CGOS", "items": [
+          ["C", "Clearly establish the lesson objective"], ["G", "Gather necessary data by researching the support material"],
+          ["O", "Organize the material into an outline or a lesson plan"], ["S", "Select the ideas to be supported with the instructional aids"] ] },
+        { "id": "scenario", "name": "Characteristics of a Good Scenario", "acronym": "IWDSS", "items": [
+          ["I", "Is not a test"], ["W", "Will not have one right answer"], ["D", "Does not offer an obvious answer"],
+          ["S", "Should not promote errors"], ["S", "Should promote situational awareness and opportunities for decision-making"] ] }
+      ]
+    },
+    {
+      "id": "d", "code": "I.D", "name": "Student Evaluation, Assessment, and Testing",
+      "mnemonics": [
+        { "id": "assessment", "name": "General Characteristics of Effective Assessment", "acronym": "FAST COCO", "items": [
+          ["F", "Flexible"], ["A", "Acceptable"], ["S", "Specific"], ["T", "Thoughtful"],
+          ["C", "Comprehensive"], ["O", "Objective"], ["C", "Constructive"], ["O", "Organized"] ] },
+        { "id": "traditional", "name": "Characteristics of a Traditional Assessment", "acronym": "DR COVU", "items": [
+          ["D", "Discrimination"], ["R", "Reliability"], ["C", "Comprehensiveness"], ["O", "Objectivity"],
+          ["V", "Validity"], ["U", "Usability"] ] },
+        { "id": "authentic", "name": "Authentic Assessment", "acronym": "4 R's", "items": [
+          ["R", "Replay"], ["R", "Reconstruct"], ["R", "Reflect"], ["R", "Redirect"] ] },
+        { "id": "questioning", "name": "Characteristics of Effective Questioning", "acronym": "AB CAP", "items": [
+          ["A", "Apply to the subject of instruction"], ["B", "Brief and concise"], ["C", "Center on one idea"],
+          ["A", "Adapt to learner ability"], ["P", "Present a challenge"] ] },
+        { "id": "avoid", "name": "Types of Questions to Avoid", "acronym": "POT BIT", "items": [
+          ["P", "Puzzle"], ["O", "Oversize"], ["T", "Toss-up"], ["B", "Bewilderment"], ["I", "Irrelevant"], ["T", "Trick"] ] },
+        { "id": "critique", "name": "Types of Critique", "acronym": "ILSISW", "items": [
+          ["I", "Instructor/Learner"], ["L", "Learner-Led"], ["S", "Small Group"],
+          ["I", "Individual learner critique by another learner"], ["S", "Self"], ["W", "Written"] ] }
+      ]
+    },
+    {
+      "id": "e", "code": "I.E", "name": "Elements of Effective Teaching in a Professional Environment",
+      "mnemonics": [
+        { "id": "responsibilities", "name": "Responsibilities of Aviation Instructors", "acronym": "HEMPSS", "items": [
+          ["H", "Helping learners learn"], ["E", "Emphasizing the positive"], ["M", "Minimizing learner frustration"],
+          ["P", "Providing adequate instruction"], ["S", "Standards of performance"], ["S", "(Ensuring aviation) safety"] ] },
+        { "id": "frustrations", "name": "Minimizing Learner Frustrations", "acronym": "MACKBAG", "items": [
+          ["M", "Motivate learners"], ["A", "Approach learners as individuals"], ["C", "Criticize constructively"],
+          ["K", "Keep learners informed"], ["B", "Be consistent"], ["A", "Admit errors"], ["G", "Give credit when due"] ] },
+        { "id": "additional", "name": "Additional Flight Instructor Responsibilities", "acronym": "PEEP PASS", "items": [
+          ["P", "Pilot Supervision"], ["E", "Evaluation of learner piloting ability"], ["E", "Endorsements for flight instruction"],
+          ["P", "Practical test recommendations"], ["P", "Pilot proficiency"], ["A", "Additional training and endorsements"],
+          ["S", "See and avoid responsibility"], ["S", "Learner's pre-solo flight thought process"] ] },
+        { "id": "professionalism", "name": "Professionalism", "acronym": "SAD PP", "items": [
+          ["S", "Sincerity"], ["A", "Acceptance of the learner"], ["D", "Demeanor"],
+          ["P", "Personal appearance and habits"], ["P", "Proper language"] ] },
+        { "id": "evaluation", "name": "Evaluation of Learner Ability", "acronym": "DKC", "items": [
+          ["D", "Demonstrated ability"], ["K", "Keeping the learner informed"], ["C", "Correction of learner errors"] ] }
+      ]
+    },
+    {
+      "id": "f", "code": "I.F", "name": "Elements of Effective Teaching that Include Risk Management and Accident Prevention",
+      "mnemonics": [
+        { "id": "risk-principles", "name": "Principles of Risk Management", "acronym": "AMAI", "items": [
+          ["A", "Accept no unnecessary risk"], ["M", "Make risk decisions at the appropriate level"],
+          ["A", "Accept risk when benefits outweigh the costs"], ["I", "Integrate risk management into planning at all levels"] ] },
+        { "id": "three-p", "name": "Three-P Model for ADM", "acronym": "3 P's", "items": [
+          ["P", "Perceive"], ["P", "Process"], ["P", "Perform"] ] },
+        { "id": "decide", "name": "ADM Six-Step Decision Model", "acronym": "DECIDE", "items": [
+          ["D", "Detect"], ["E", "Estimate"], ["C", "Choose"], ["I", "Identify"], ["D", "Do"], ["E", "Evaluate"] ] },
+        { "id": "pave", "name": "Identify Hazards: Risk Elements", "acronym": "PAVE", "items": [
+          ["P", "Pilot"], ["A", "Aircraft"], ["V", "Environment"], ["E", "External Pressures"] ] },
+        { "id": "imsafe", "name": "Identify Hazards: Pilot Self-Check", "acronym": "IMSAFE", "items": [
+          ["I", "Illness"], ["M", "Medication"], ["S", "Stress"], ["A", "Alcohol"], ["F", "Fatigue"], ["E", "Emotion/Eating"] ] },
+        { "id": "five-p", "name": "Identify Hazards: Five P Check", "acronym": "5-P", "items": [
+          ["P", "Plan"], ["P", "Plane"], ["P", "Pilot"], ["P", "Passengers"], ["P", "Programming"] ] },
+        { "id": "care", "name": "Assess Risk: Hazard Evaluation", "acronym": "CARE", "items": [
+          ["C", "Consequences"], ["A", "Alternatives"], ["R", "Reality"], ["E", "External Factors"] ] },
+        { "id": "frat", "name": "Assess Risk: Assessment Tool", "acronym": "FRAT", "items": [
+          ["F", "Flight"], ["R", "Risk"], ["A", "Assessment"], ["T", "Tool"] ] },
+        { "id": "team", "name": "Mitigate Risk", "acronym": "TEAM", "items": [
+          ["T", "Transfer"], ["E", "Eliminate"], ["A", "Accept"], ["M", "Mitigate"] ] },
+        { "id": "likelihood", "name": "Likelihood of Event", "acronym": "PORI", "items": [
+          ["P", "Probable"], ["O", "Occasional"], ["R", "Remote"], ["I", "Improbable"] ] },
+        { "id": "severity", "name": "Assessing Risk / Severity", "acronym": "CCMN", "items": [
+          ["C", "Catastrophic"], ["C", "Critical"], ["M", "Marginal"], ["N", "Negligible"] ] },
+        { "id": "attitudes", "name": "Hazardous Attitudes", "acronym": "AMIIR", "items": [
+          ["A", "Anti-authority"], ["M", "Macho"], ["I", "Invulnerability"], ["I", "Impulsivity"], ["R", "Resignation"] ] }
+      ]
+    }
+  ]
+}
