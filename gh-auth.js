@@ -1,4 +1,4 @@
-// Shared "Sign in with GitHub" for File Drop (index.html) and Log Flight (log.html).
+// Shared "Sign in with GitHub" for File Drop (index.html).
 // Uses the "DragonBroSY File Drop" GitHub App. GitHub sends the browser back to
 // the site root with a one-time code; the Cloudflare Worker in
 // workers/github-oauth swaps it for an 8-hour token, kept in sessionStorage

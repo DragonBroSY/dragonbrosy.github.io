@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DragonBroSY — Saint48</title>
-  <meta name="description" content="Flight training notes, logbook, and progress tracking for a private pilot working toward the instrument rating." />
+  <meta name="description" content="Flight training notes, study guides, and progress tracking for a private pilot working toward the instrument rating." />
   <meta name="google-site-verification" content="X0ArttuSwtmGOD2KLv8bKmviQctfHvcbGq_py306DpA" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
@@ -68,7 +68,7 @@
     .card-title { font-size: 0.88rem; font-weight: 700; color: #1a2a3a; margin-bottom: 0.3rem; }
     .card-desc { font-size: 0.73rem; color: #6a8aaa; line-height: 1.5; }
 
-    /* PANEL BLOCK (logbook, weather) */
+    /* PANEL BLOCK */
     .panel { background: #fff; border: 1px solid #dde5ef; border-radius: 8px; overflow: hidden; margin-bottom: 2.2rem; }
     .panel-head { background: #1a3a6b; color: #fff; padding: 0.65rem 1.1rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; }
     .panel-head .accent { color: #c8a400; margin-left: 0.4rem; font-weight: 400; }
@@ -82,14 +82,6 @@
     .logbook td.hi { color: #1a3a6b; font-weight: 600; }
     .logbook tr:last-child td { border-bottom: none; }
     .logbook tr:hover td { background: #f5f7fa; }
-
-    /* WEATHER */
-    .wx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2.2rem; }
-    @media (max-width: 580px) { .wx-grid { grid-template-columns: 1fr; } }
-    .wx-body { padding: 1rem; }
-    .wx-raw { font-family: "SF Mono", "Fira Code", "Courier New", monospace; font-size: 0.71rem; color: #2a4a6a; line-height: 1.65; }
-    .wx-decoded { display: none; margin-top: 0.75rem; border-top: 1px solid #dde5ef; padding-top: 0.75rem; }
-    .wx-sub { font-size: 0.58rem; color: rgba(255,255,255,0.55); margin-top: 0.1rem; }
 
     /* FILE DROP */
     .drop-zone { margin: 1rem; border: 2px dashed #b8c8dc; border-radius: 8px; padding: 1.6rem 1rem; text-align: center; color: #6a8aaa; font-size: 0.78rem; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
@@ -183,21 +175,9 @@
 
   <nav class="nav">
     <a class="nav-brand" href="/"><span class="wing">&#9992;</span> DragonBroSY</a>
-    <div class="nav-links">
-      <a href="https://dragonbrosy.github.io/Elevate-Courses/">Courses</a>
-      <a href="https://dragonbrosy.github.io/Elevate-Courses/feed.xml">Podcast</a>
-      <a href="ifr-study.html">IFR Study</a>
-      <a href="commercial-study.html">Commercial Study</a>
-      <a href="multi-study.html">Multi Study</a>
-      <a href="cfi-study.html">CFI Study</a>
-      <a href="#files">Files</a>
-      <a href="#logbook">Logbook</a>
-      <a href="propel.html">Propel</a>
-      <a href="log.html">Log Flight</a>
-      <a href="#weather">Weather</a>
-      <a href="https://github.com/DragonBroSY">GitHub</a>
-    </div>
+    <div class="nav-links"></div>
   </nav>
+  <script src="site-nav.js"></script>
 
   <div class="hero">
     <div class="hero-bg" id="heroBg"></div>
@@ -323,31 +303,6 @@ git log --oneline -3</pre>
         <thead><tr><th>Date</th><th>Route</th><th>Conditions</th><th>Remarks</th><th>Hours</th></tr></thead>
         <tbody id="logbookBody"></tbody>
       </table>
-    </div>
-
-    <a id="weather"></a>
-    <div class="slabel">Weather &mdash; KPDK</div>
-    <div class="wx-grid" style="margin-top:1rem;">
-      <div class="panel">
-        <div class="panel-head">
-          <div>METAR <div class="wx-sub" id="metar-time"></div></div>
-          <button class="decode-btn" onclick="toggleDecode('metar')">DECODE</button>
-        </div>
-        <div class="wx-body">
-          <div class="wx-raw" id="metar-raw">Loading&hellip;</div>
-          <div class="wx-decoded" id="metar-decoded"></div>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="panel-head">
-          TAF
-          <button class="decode-btn" onclick="toggleDecode('taf')">DECODE</button>
-        </div>
-        <div class="wx-body">
-          <div class="wx-raw" id="taf-raw">Loading&hellip;</div>
-          <div class="wx-decoded" id="taf-decoded"></div>
-        </div>
-      </div>
     </div>
 
   </div>
@@ -1093,105 +1048,6 @@ git log --oneline -3</pre>
         if (r.error) { setStatus('Sign-in failed: ' + r.error, 'err'); return; }
         if (token()) { if (location.hash === '#files') document.getElementById('files').scrollIntoView(); signIn(); }
       });
-    })();
-
-    // Weather
-    var SKY = { SKC:'Clear', CLR:'Clear', FEW:'Few', SCT:'Scattered', BKN:'Broken', OVC:'Overcast', VV:'Vert. Vis.' };
-    var FCAT = { VFR:'#2ecc71', MVFR:'#3498db', IFR:'#e74c3c', LIFR:'#9b59b6' };
-    var WX_DESC   = { MI:'Shallow', PR:'Partial', BC:'Patches', DR:'Low Drifting', BL:'Blowing', SH:'Shower', FZ:'Freezing', TS:'Thunderstorm' };
-    var WX_PRECIP = { DZ:'Drizzle', RA:'Rain', SN:'Snow', SG:'Snow Grains', IC:'Ice Crystals', PL:'Ice Pellets', GR:'Hail', GS:'Snow Pellets', UP:'Unknown Precip' };
-    var WX_OBSC   = { BR:'Mist', FG:'Fog', FU:'Smoke', VA:'Volcanic Ash', DU:'Dust', SA:'Sand', HZ:'Haze', PY:'Spray' };
-    var WX_OTHER  = { PO:'Dust Devil', SQ:'Squall', FC:'Funnel Cloud', SS:'Sandstorm', DS:'Duststorm' };
-
-    function decodeWxString(raw) {
-      if (!raw) return 'None';
-      return raw.split(' ').map(function(tok) {
-        var intensity = '';
-        if (tok[0] === '+') { intensity = 'Heavy '; tok = tok.slice(1); }
-        else if (tok[0] === '-') { intensity = 'Light '; tok = tok.slice(1); }
-        else if (tok.slice(0,2) === 'VC') { intensity = 'Vicinity '; tok = tok.slice(2); }
-        var parts = [];
-        for (var d in WX_DESC)   { if (tok.slice(0,d.length)===d)   { parts.push(WX_DESC[d]);   tok=tok.slice(d.length); break; } }
-        for (var p in WX_PRECIP) { if (tok.slice(0,p.length)===p)   { parts.push(WX_PRECIP[p]); tok=tok.slice(p.length); } }
-        for (var o in WX_OBSC)   { if (tok.slice(0,o.length)===o)   { parts.push(WX_OBSC[o]);   tok=tok.slice(o.length); } }
-        for (var x in WX_OTHER)  { if (tok.slice(0,x.length)===x)   { parts.push(WX_OTHER[x]);  tok=tok.slice(x.length); } }
-        return parts.length ? intensity + parts.join(' ') : intensity + tok;
-      }).join('; ') || raw;
-    }
-
-    function windStr(wdir, wspd, wgst) {
-      if (wspd === 0 || wspd == null) return 'Calm';
-      var dir = (!wdir) ? 'Variable' : wdir + '°';
-      return dir + ' at ' + wspd + ' kt' + (wgst ? ', gusting ' + wgst + ' kt' : '');
-    }
-
-    function cloudStr(clouds) {
-      if (!clouds || !clouds.length) return 'Clear';
-      return clouds.map(function(c) {
-        return (SKY[c.cover]||c.cover) + ' at ' + (c.base*100).toLocaleString() + ' ft' +
-          (c.type ? ' <strong style="color:#e74c3c;">' + c.type + '</strong>' : '');
-      }).join(', ');
-    }
-
-    function wxRow(label, value) {
-      return '<div style="display:flex;gap:0.5rem;padding:0.18rem 0;font-size:0.71rem;">' +
-        '<span style="color:#9ab0c8;min-width:118px;">' + label + '</span>' +
-        '<span style="color:#4a6a8a;">' + value + '</span></div>';
-    }
-
-    function decodeMETAR(m) {
-      var cat = m.fltcat ? '<span style="color:'+(FCAT[m.fltcat]||'#4a6a8a')+';font-weight:700;">'+m.fltcat+'</span>' : '&mdash;';
-      return wxRow('Flight Category', cat) +
-        wxRow('Time (Z)', m.reportTime||'&mdash;') +
-        wxRow('Wind', windStr(m.wdir, m.wspd, m.wgst)) +
-        wxRow('Visibility', m.visib!=null ? m.visib+' SM' : '&mdash;') +
-        wxRow('Weather', decodeWxString(m.wxString)) +
-        wxRow('Sky', cloudStr(m.clouds)) +
-        wxRow('Temperature', m.temp!=null ? m.temp+'°C / '+Math.round(m.temp*9/5+32)+'°F' : '&mdash;') +
-        wxRow('Dewpoint', m.dewp!=null ? m.dewp+'°C' : '&mdash;') +
-        wxRow('Altimeter', m.altim ? (m.altim/33.8639).toFixed(2)+' inHg' : '&mdash;');
-    }
-
-    function decodeTAF(t) {
-      return (t.fcsts||[]).map(function(f) {
-        var ts = f.timeFrom ? new Date(f.timeFrom).toUTCString().slice(5,22)+'Z' : '';
-        return '<div style="padding:0.35rem 0;border-bottom:1px solid #dde5ef;">' +
-          '<div style="color:#1a3a6b;font-size:0.67rem;margin-bottom:0.2rem;">' + ts + ' ' + (f.fcstType||'') + '</div>' +
-          wxRow('Wind', windStr(f.wdir,f.wspd,f.wgst)) +
-          wxRow('Visibility', f.visib!=null ? f.visib+' SM' : '&mdash;') +
-          wxRow('Weather', decodeWxString(f.wxString)) +
-          wxRow('Sky', cloudStr(f.clouds)) + '</div>';
-      }).join('') || 'No forecast periods.';
-    }
-
-    function toggleDecode(type) {
-      var el = document.getElementById(type+'-decoded');
-      el.style.display = el.style.display === 'none' ? 'block' : 'none';
-    }
-
-    (async function() {
-      try {
-        var data = await fetch('weather.json?_=' + Date.now()).then(function(r){ return r.json(); });
-        var m = data.metar[0], t = data.taf[0];
-        document.getElementById('metar-raw').textContent = m ? m.rawOb : 'N/A';
-        if (m) {
-          document.getElementById('metar-decoded').innerHTML = decodeMETAR(m);
-          if (m.reportTime) {
-            var od = new Date(m.reportTime);
-            document.getElementById('metar-time').textContent =
-              String(od.getUTCFullYear()) + '-' + String(od.getUTCMonth()+1).padStart(2,'0') + '-' +
-              String(od.getUTCDate()).padStart(2,'0') + ' ' + String(od.getUTCHours()).padStart(2,'0') + ':' +
-              String(od.getUTCMinutes()).padStart(2,'0') + 'Z · ' +
-              od.toLocaleDateString([],{month:'short',day:'numeric'}) + ' ' +
-              od.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) + ' local';
-          }
-        }
-        document.getElementById('taf-raw').textContent = t ? t.rawTAF.replace(/\n/g,' ') : 'N/A';
-        if (t) document.getElementById('taf-decoded').innerHTML = decodeTAF(t);
-      } catch(e) {
-        document.getElementById('metar-raw').textContent = 'Weather data updates every 15 min — check back shortly.';
-        document.getElementById('taf-raw').textContent = 'Weather data updates every 15 min — check back shortly.';
-      }
     })();
   </script>
   <script src="last-update.js" defer></script>
