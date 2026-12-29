@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFI Flashcards — DragonBroSY</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: hidden; }
+    body { background: #f5f7fa; color: #1a2a3a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; max-width: 100vw; }
+    .nav { background: #1a3a6b; border-bottom: 3px solid #c8a400; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .nav-brand { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: #fff; font-size: 1.05rem; font-weight: 800; }
+    .nav-brand .wing { font-size: 1.2rem; }
+    .nav-links { display: flex; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.73rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; padding: 0 0.9rem; height: 56px; display: flex; align-items: center; border-bottom: 3px solid transparent; margin-bottom: -3px; transition: color 0.15s, border-color 0.15s; }
+    .nav-links a:hover { color: #fff; border-bottom-color: #c8a400; }
+    .nav-links a.active { color: #fff; border-bottom-color: #c8a400; }
+    @media (max-width: 640px) {
+      .nav { padding: 0 1rem; }
+      .nav-brand { font-size: 0.9rem; flex-shrink: 0; }
+      .nav-links { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 58vw; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { padding: 0 0.55rem; font-size: 0.64rem; flex-shrink: 0; }
+    }
+    .main { max-width: 820px; width: 100%; margin: 1.6rem auto; padding: 0 1.1rem; flex: 1; min-width: 0; }
+    [hidden] { display: none !important; }
+    .back { font-size: 0.76rem; font-weight: 700; color: #1a3a6b; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 0.35rem 0 1rem; }
+    button, select, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px solid rgba(26,58,107,0.45); outline-offset: 2px; }
+    .gate { background: #fff; border: 1px solid #dde5ef; border-radius: 10px; padding: 2rem 1.4rem; text-align: center; }
+    .gate p { font-size: 0.9rem; line-height: 1.5; color: #4a6a8a; margin-bottom: 1rem; }
+    .primary { background: #1a3a6b; color: #fff; border: 0; border-radius: 8px; padding: 0.7rem 1.3rem; font-weight: 700; font-size: 0.88rem; }
+    .bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .bar select, .bar input, .btn { background: #fff; color: #1a3a6b; border: 1px solid #c9d6e6; border-radius: 8px; min-height: 42px; padding: 0 0.8rem; font-size: 0.82rem; font-weight: 700; }
+    .bar select { flex: 1 1 200px; min-width: 0; }
+    .bar input { flex: 1 1 100%; font-weight: 500; font-size: 16px; color: #1a2a3a; }
+    .btn:hover { border-color: #1a3a6b; }
+    .btn[aria-pressed="true"] { background: #1a3a6b; color: #fff; border-color: #1a3a6b; }
+    .track { height: 6px; background: #dde5ef; border-radius: 3px; overflow: hidden; }
+    .track div { height: 100%; width: 0; background: #c8a400; transition: width 0.2s; }
+    .meta { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.76rem; color: #4a6a8a; margin: 0.45rem 0 0.75rem; font-variant-numeric: tabular-nums; }
+    .card { background: #fff; border: 1px solid #dde5ef; border-radius: 14px; box-shadow: 0 4px 18px rgba(26,58,107,0.09); min-height: 340px; padding: 1rem 1.3rem 1.3rem; cursor: pointer; display: flex; flex-direction: column; touch-action: pan-y pinch-zoom; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; font-weight: 700; color: #4a6a8a; margin-bottom: 0.6rem; }
+    .star { background: none; border: 0; font-size: 1.5rem; line-height: 1; width: 42px; height: 42px; color: #9db0c6; }
+    .star[aria-pressed="true"] { color: #c8a400; }
+    .card img { display: block; width: 100%; height: auto; }
+    .qimg, .aimg, .eimg { width: 100%; }
+    .qimg, .aimg { max-width: 660px; margin: 0 auto; }
+    .front { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .aimg { background: #eaf6ee; border-radius: 8px; padding: 0.4rem 0; }
+    .aimg img { mix-blend-mode: multiply; }
+    .eimg { border-top: 1px solid #dde5ef; margin: 1.1rem auto 0; padding-top: 1rem; max-width: 660px; }
+    .hint { text-align: center; font-size: 0.76rem; color: #6a8aaa; margin-top: 1rem; }
+    .note { font-size: 0.76rem; color: #7a6200; margin: 0.7rem auto 0; max-width: 660px; }
+    .controls { position: sticky; bottom: 0; background: #f5f7fa; display: grid; grid-template-columns: 52px 1fr 1fr 52px; gap: 0.5rem; padding: 0.75rem 0; }
+    .controls .btn { min-height: 48px; padding: 0 0.4rem; }
+    .again { color: #a34700; border-color: #e3b48f; }
+    .got { color: #1d6b3a; border-color: #9fceb0; }
+    .again.on { background: #a34700; border-color: #a34700; color: #fff; }
+    .got.on { background: #1d6b3a; border-color: #1d6b3a; color: #fff; }
+    .keys { text-align: center; font-size: 0.72rem; color: #6a8aaa; }
+    @media (hover: none) { .keys { display: none; } }
+    .row { display: flex; gap: 0.8rem; width: 100%; text-align: left; background: #fff; border: 1px solid #dde5ef; border-radius: 8px; padding: 0.75rem 0.9rem; margin-bottom: 0.45rem; color: #1a2a3a; font-size: 0.86rem; line-height: 1.4; }
+    .row:hover { border-color: #1a3a6b; }
+    .row b { flex: 0 0 2.6rem; color: #1a3a6b; font-variant-numeric: tabular-nums; }
+    .row span { flex: 1; min-width: 0; }
+    .row i { font-style: normal; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+    .status { font-size: 0.82rem; color: #a34700; margin: 0.6rem 0; }
+    @media (max-width: 640px) { .card { padding: 0.6rem 0.7rem 1rem; min-height: 280px; } .main { margin-top: 1rem; padding: 0 0.7rem; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    footer { background: #1a3a6b; border-top: 3px solid #c8a400; text-align: center; font-size: 0.6rem; color: rgba(255,255,255,0.45); padding: 1.4rem; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="nav-brand" href="/"><span class="wing">&#9992;</span> DragonBroSY</a>
+    <div class="nav-links">
+      <a href="https://dragonbrosy.github.io/Elevate-Courses/">Courses</a>
+      <a href="https://dragonbrosy.github.io/Elevate-Courses/feed.xml">Podcast</a>
+      <a href="ifr-study.html">IFR Study</a>
+      <a href="commercial-study.html">Commercial Study</a>
+      <a href="multi-study.html">Multi Study</a>
+      <a href="cfi-study.html" class="active">CFI Study</a>
+      <a href="/#logbook">Logbook</a>
+      <a href="propel.html">Propel</a>
+      <a href="log.html">Log Flight</a>
+      <a href="/#weather">Weather</a>
+      <a href="https://github.com/DragonBroSY">GitHub</a>
+    </div>
+  </nav>
+
+
+  <div class="main">
+    <a class="back" href="cfi-study.html">&larr; CFI Study</a>
+    <h1>CFI Flashcards</h1>
+    <p class="status" id="status" role="status"></p>
+
+    <div class="gate" id="gate" hidden>
+      <p>These cards are stored privately. Sign in with GitHub to study them.</p>
+      <button class="primary" id="signin">Sign in with GitHub</button>
+    </div>
+
+    <div id="app" hidden>
+      <div class="bar">
+        <select id="topic" aria-label="Topic"></select>
+        <select id="filter" aria-label="Which cards">
+          <option value="all">All cards</option>
+          <option value="new">Not studied yet</option>
+          <option value="again">Still learning</option>
+          <option value="got">Got it</option>
+          <option value="star">Starred</option>
+        </select>
+        <button class="btn" id="shuffle" aria-pressed="false">Shuffle</button>
+        <button class="btn" id="browse" aria-pressed="false">Browse</button>
+        <input id="search" type="search" placeholder="Search words or a question number" aria-label="Search cards" />
+      </div>
+      <div id="study">
+        <div class="track"><div id="prog"></div></div>
+        <div class="meta"><span id="count"></span><span id="tally"></span></div>
+        <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard, activate to flip">
+          <div class="card-top"><span id="label"></span><button class="star" id="star" aria-label="Star this card" aria-pressed="false">&#9733;</button></div>
+          <div class="front" id="face"></div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="prev" aria-label="Previous card">&larr;</button>
+          <button class="btn again" id="again">Still learning</button>
+          <button class="btn got" id="got">Got it</button>
+          <button class="btn" id="next" aria-label="Next card">&rarr;</button>
+        </div>
+        <p class="keys">Space to flip &middot; arrows to move &middot; 1 still learning &middot; 2 got it &middot; S star</p>
+      </div>
+      <p class="hint" id="empty" hidden>No cards match. Try another topic, filter or search.</p>
+      <div id="list" hidden></div>
+    </div>
+  </div>
+
+  <footer>DragonBroSY &middot; Flight Training Log</footer>
+
+  <script src="gh-auth.js"></script>
+  <script>
+  // Cards live in the private dragonbrosy-files repo (cfi-cards/), never in this public one.
+  // index.json has each card's text and topic; <topic>.json has its images as base64 WebP.
+  (function() {
+    var BASE = 'https://api.github.com/repos/DragonBroSY/dragonbrosy-files/contents/cfi-cards/';
+    var STORE = 'dragonbrosy_cfi_cards';
+    var $ = function(id) { return document.getElementById(id); };
+    var cards = [], topics = [], deck = [], pos = 0, flipped = false, packs = {}, drawn = 0;
+    var saved = { marks: {}, stars: {} };
+    try { saved = Object.assign(saved, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {}
+    function save() { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {} }
+
+    function gate(msg) { $('app').hidden = true; $('gate').hidden = false; $('status').textContent = msg || ''; }
+
+    async function get(name) {
+      if (!GHAuth.token()) { gate('Your sign-in expired. Sign in again to continue.'); throw new Error('signed out'); }
+      var res = await fetch(BASE + name + '.json?ref=main', { headers: {
+        'Authorization': 'Bearer ' + GHAuth.token(), 'Accept': 'application/vnd.github.raw', 'X-GitHub-Api-Version': '2022-11-28' } });
+      if (res.status === 401) { GHAuth.signOut(); gate('Your sign-in expired. Sign in again to continue.'); throw new Error('signed out'); }
+      if (res.status === 404) throw new Error('this GitHub account can\'t open them, or they haven\'t been uploaded');
+      if (!res.ok) throw new Error('GitHub answered ' + res.status);
+      return res.json();
+    }
+    function pack(t) {
+      if (!packs[t]) packs[t] = get(t).catch(function(e) { delete packs[t]; throw e; });
+      return packs[t];
+    }
+
+    function mark(c) { return saved.marks[c.n] || 'new'; }
+    function rebuild(keep) {
+      var t = $('topic').value, f = $('filter').value, s = $('search').value.trim().toLowerCase();
+      var words = s.split(/\s+/);
+      deck = cards.filter(function(c) {
+        if (t !== 'all' && c.t !== t) return false;
+        if (f === 'star' ? !saved.stars[c.n] : f !== 'all' && mark(c) !== f) return false;
+        if (!s) return true;
+        if (/^\d+$/.test(s) && String(c.n) === s) return true;
+        return words.every(function(w) { return c.hay.indexOf(w) >= 0; });
+      });
+      // An exact question number wins over cards that merely mention it.
+      if (/^\d+$/.test(s)) { var hit = deck.filter(function(c) { return String(c.n) === s; }); if (hit.length) deck = hit; }
+      if (saved.shuffle) for (var i = deck.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), x = deck[i]; deck[i] = deck[j]; deck[j] = x;
+      }
+      pos = Math.max(0, deck.findIndex(function(c) { return c.n === keep; }));
+      flipped = false;
+      draw();
+    }
+
+    function image(src, size, alt) {
+      var im = new Image(size[0], size[1]);
+      im.src = 'data:image/webp;base64,' + src; im.alt = alt; im.draggable = false;
+      return im;
+    }
+    function box(cls, child) { var d = document.createElement('div'); d.className = cls; if (typeof child === 'string') d.textContent = child; else d.appendChild(child); return d; }
+
+    async function draw() {
+      var listing = $('browse').getAttribute('aria-pressed') === 'true';
+      $('empty').hidden = deck.length > 0;
+      $('study').hidden = listing || !deck.length;
+      $('list').hidden = !listing;
+      if (listing) return drawList();
+      if (!deck.length) return;
+      var c = deck[pos], id = ++drawn, m = mark(c);
+      saved.last = c.n; save();
+      $('prog').style.width = (pos + 1) / deck.length * 100 + '%';
+      $('count').textContent = (pos + 1) + ' of ' + deck.length;
+      var got = 0, again = 0;
+      deck.forEach(function(d) { var k = mark(d); if (k === 'got') got++; else if (k === 'again') again++; });
+      $('tally').textContent = got + ' got it, ' + again + ' still learning';
+      $('label').textContent = 'Question ' + c.n;
+      $('star').setAttribute('aria-pressed', String(!!saved.stars[c.n]));
+      $('again').classList.toggle('on', m === 'again');
+      $('got').classList.toggle('on', m === 'got');
+      $('prev').disabled = pos === 0;
+      $('next').disabled = pos === deck.length - 1;
+      var face = $('face'), im, slow = setTimeout(function() { if (id === drawn) face.replaceChildren(box('hint', 'Loading cards\u2026')); }, 150);
+      try { im = (await pack(c.t))[c.n]; }
+      catch (e) { if (id === drawn && e.message !== 'signed out') face.replaceChildren(box('hint', 'Couldn\'t load this card: ' + e.message + '.')); return; }
+      finally { clearTimeout(slow); }
+      if (id !== drawn) return;
+      var parts = [box('qimg', image(im.q, c.s.q, c.q))];
+      if (flipped) {
+        parts.push(box('aimg', image(im.a, c.s.a, c.a)), box('eimg', image(im.e, c.s.e, c.e)));
+        if (c.cut) parts.push(box('note', 'The screenshot may end before the full explanation does.'));
+      } else parts.push(box('hint', 'Tap to see the answer'));
+      if (c.fig) parts.push(box('note', 'Uses a figure that isn\'t in the screenshot. Check the FAA testing supplement.'));
+      face.replaceChildren.apply(face, parts);
+      var ahead = deck[pos + 1]; if (ahead) pack(ahead.t).catch(function() {});
+    }
+
+    function drawList() {
+      var frag = document.createDocumentFragment();
+      deck.forEach(function(c, i) {
+        var b = document.createElement('button'), n = document.createElement('b'), q = document.createElement('span'), s = document.createElement('i');
+        b.className = 'row'; b.dataset.i = i; n.textContent = c.n; q.textContent = c.q;
+        var m = mark(c);
+        s.textContent = (saved.stars[c.n] ? '\u2605 ' : '') + (m === 'got' ? 'Got it' : m === 'again' ? 'Still learning' : '');
+        s.style.color = m === 'got' ? '#1d6b3a' : '#a34700';
+        b.append(n, q, s); frag.appendChild(b);
+      });
+      $('list').replaceChildren(frag);
+    }
+
+    function go(d) { var p = pos + d; if (p < 0 || p >= deck.length) return; pos = p; flipped = false; draw(); var y = $('study').getBoundingClientRect().top; if (y < 0) window.scrollBy(0, y); }
+    function flip() { flipped = !flipped; draw(); }
+    function grade(m) { if (!deck.length) return; saved.marks[deck[pos].n] = m; save(); if (pos < deck.length - 1) go(1); else draw(); }
+    function star() { var n = deck[pos].n; if (saved.stars[n]) delete saved.stars[n]; else saved.stars[n] = 1; save(); draw(); }
+    function setBrowse(on) { $('browse').setAttribute('aria-pressed', String(on)); draw(); }
+    function current() { return deck[pos] && deck[pos].n; }
+
+    var touch = null, swiped = false;
+    $('card').addEventListener('touchstart', function(e) { swiped = false; touch = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    $('card').addEventListener('touchend', function(e) {
+      if (!touch || (window.visualViewport && visualViewport.scale > 1.05)) return;
+      var dx = e.changedTouches[0].clientX - touch[0], dy = e.changedTouches[0].clientY - touch[1];
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) { swiped = true; go(dx < 0 ? 1 : -1); }
+    });
+    $('card').addEventListener('click', function(e) { if (swiped) { swiped = false; return; } if (!e.target.closest('.star')) flip(); });
+    $('star').addEventListener('click', star);
+    $('prev').addEventListener('click', function() { go(-1); });
+    $('next').addEventListener('click', function() { go(1); });
+    $('again').addEventListener('click', function() { grade('again'); });
+    $('got').addEventListener('click', function() { grade('got'); });
+    $('browse').addEventListener('click', function() { setBrowse(this.getAttribute('aria-pressed') !== 'true'); });
+    $('list').addEventListener('click', function(e) { var r = e.target.closest('.row'); if (r) { pos = +r.dataset.i; flipped = false; setBrowse(false); window.scrollTo(0, 0); } });
+    $('shuffle').addEventListener('click', function() { saved.shuffle = !saved.shuffle; this.setAttribute('aria-pressed', String(saved.shuffle)); save(); rebuild(saved.shuffle ? null : current()); });
+    $('topic').addEventListener('change', function() { saved.topic = this.value; save(); rebuild(); });
+    $('filter').addEventListener('change', function() { rebuild(); });
+    $('search').addEventListener('input', function() { rebuild(current()); });
+    $('signin').addEventListener('click', function() { GHAuth.signIn(); });
+    document.addEventListener('keydown', function(e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || $('app').hidden || $('study').hidden) return;
+      if (/^(INPUT|SELECT)$/.test(e.target.tagName)) return;
+      if ((e.key === ' ' || e.key === 'Enter') && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { e.preventDefault(); flip(); }
+      else if (e.key === 'ArrowRight') go(1);
+      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === '1') grade('again');
+      else if (e.key === '2') grade('got');
+      else if (e.key.toLowerCase() === 's') star();
+    });
+
+    async function start() {
+      if (!GHAuth.token()) return gate();
+      $('status').textContent = 'Loading cards\u2026';
+      var idx;
+      try { idx = await get('index'); }
+      catch (e) { if (e.message !== 'signed out') $('status').textContent = 'Couldn\'t load the cards: ' + e.message + '.'; return; }
+      cards = idx.cards; topics = idx.topics;
+      cards.forEach(function(c) { c.hay = (c.n + ' ' + c.q + ' ' + c.a + ' ' + c.e).toLowerCase(); });
+      $('topic').add(new Option('All topics (' + cards.length + ')', 'all'));
+      topics.forEach(function(t) { $('topic').add(new Option(t.name + ' (' + cards.filter(function(c) { return c.t === t.id; }).length + ')', t.id)); });
+      if (topics.some(function(t) { return t.id === saved.topic; })) $('topic').value = saved.topic;
+      $('shuffle').setAttribute('aria-pressed', String(!!saved.shuffle));
+      $('status').textContent = ''; $('app').hidden = false;
+      rebuild(saved.last);
+    }
+    start();
+  })();
+  </script>
+</body>
+</html>
