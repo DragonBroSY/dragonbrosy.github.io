@@ -9,7 +9,7 @@
     ['ifr-study.html', 'IFR Study'],
     ['commercial-study.html', 'Commercial Study'],
     ['multi-study.html', 'Multi Study'],
-    ['cfi-study.html', 'CFI Study', ['foi-mnemonics.html']],
+    ['cfi-study.html', 'CFI Study', ['foi-mnemonics.html', 'cfi-cards.html']],
     ['pdk-lzu-radio.html', 'Radio'],
     ['index.html#files', 'Files'],
     ['index.html#logbook', 'Logbook'],
