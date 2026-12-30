@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transcript — DragonBroSY</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: hidden; }
+    body { background: #f5f7fa; color: #1a2a3a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; max-width: 100vw; }
+    .nav { background: #1a3a6b; border-bottom: 3px solid #c8a400; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .nav-brand { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: #fff; font-size: 1.05rem; font-weight: 800; }
+    .nav-brand .wing { font-size: 1.2rem; }
+    .nav-links { display: flex; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.73rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; padding: 0 0.9rem; height: 56px; display: flex; align-items: center; border-bottom: 3px solid transparent; margin-bottom: -3px; transition: color 0.15s, border-color 0.15s; }
+    .nav-links a:hover { color: #fff; border-bottom-color: #c8a400; }
+    .nav-links a.active { color: #fff; border-bottom-color: #c8a400; }
+    @media (max-width: 640px) {
+      .nav { padding: 0 1rem; }
+      .nav-brand { font-size: 0.9rem; flex-shrink: 0; }
+      .nav-links { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 58vw; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { padding: 0 0.55rem; font-size: 0.64rem; flex-shrink: 0; }
+    }
+    .main { max-width: 760px; width: 100%; margin: 1.6rem auto; padding: 0 1.1rem; flex: 1; min-width: 0; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid rgba(26,58,107,0.45); outline-offset: 2px; }
+    .back { font-size: 0.8rem; font-weight: 700; color: #1a3a6b; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    .player { position: sticky; top: 0; z-index: 2; background: #f5f7fa; padding: 0.7rem 0; margin-top: 0.4rem; }
+    .player audio { display: block; width: 100%; height: 40px; }
+    .toc { background: #fff; border: 1px solid #dde5ef; border-radius: 8px; margin: 0.4rem 0 1.4rem; font-size: 0.86rem; }
+    .toc summary { cursor: pointer; padding: 0.75rem 1rem; font-weight: 700; color: #1a3a6b; }
+    .toc ul { list-style: none; padding: 0 1rem 0.8rem; }
+    .toc a { display: block; padding: 0.35rem 0; color: #1a3a6b; text-decoration: none; line-height: 1.4; }
+    .toc a:hover { text-decoration: underline; }
+    .doc { font-size: 1rem; line-height: 1.65; overflow-wrap: break-word; }
+    .doc h1 { font-size: 1.65rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; margin: 0.6rem 0 1rem; }
+    .doc h2 { font-size: 1.2rem; line-height: 1.35; font-weight: 800; color: #1a3a6b; margin: 2.4rem 0 0.8rem; padding-bottom: 0.4rem; border-bottom: 2px solid #c8a400; scroll-margin-top: 70px; }
+    .doc h3 { font-size: 1.02rem; line-height: 1.45; font-weight: 700; margin: 1.6rem 0 0.4rem; }
+    .doc p { margin: 0 0 0.8rem; }
+    .doc ul, .doc ol { margin: 0 0 0.9rem; padding-left: 1.5rem; }
+    .doc li { margin: 0.3rem 0; }
+    .doc li > ul, .doc li > ol { margin: 0.3rem 0; }
+    .doc li.lab { list-style: none; }
+    .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #dde5ef; font-size: 0.86rem; font-weight: 700; }
+    .pager a { color: #1a3a6b; text-decoration: none; max-width: 48%; line-height: 1.4; }
+    .pager a:hover { text-decoration: underline; }
+    .pager a:last-child { margin-left: auto; text-align: right; }
+    @media (max-width: 640px) { .main { margin-top: 1rem; padding: 0 0.9rem; } .doc h1 { font-size: 1.4rem; } }
+    @media print { .nav, .player, .toc, .pager, .back, footer { display: none !important; } body { background: #fff; } }
+    footer { background: #1a3a6b; border-top: 3px solid #c8a400; text-align: center; font-size: 0.6rem; color: rgba(255,255,255,0.45); padding: 1.4rem; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="nav-brand" href="/"><span class="wing">&#9992;</span> DragonBroSY</a>
+    <div class="nav-links"></div>
+  </nav>
+  <script src="site-nav.js"></script>
+
+  <div class="main">
+    <a class="back" id="back" href="/">&larr; Home</a>
+    <div class="player" id="player" hidden><audio id="audio" controls preload="none"></audio></div>
+    <details class="toc" id="toc" hidden><summary>In this chapter</summary><ul id="tocList"></ul></details>
+    <article class="doc" id="doc"><p>Loading transcript&hellip;</p></article>
+    <div class="pager" id="pager"></div>
+  </div>
+
+  <footer>DragonBroSY &middot; Flight Training Log</footer>
+
+  <script>
+  // Shows a study-guide transcript: transcript.html?c=cfi-study/02_i_b_learning_process
+  // reads <guide>/text/<chapter>.md and plays <guide>/audio/<chapter>.mp3.
+  (function() {
+    var GUIDES = { 'ifr-study': 'IFR Study', 'commercial-study': 'Commercial Study', 'multi-study': 'Multi Study', 'cfi-study': 'CFI Study' };
+    var $ = function(id) { return document.getElementById(id); };
+    var m = /^([a-z]+-study)\/(\w+)$/.exec(new URLSearchParams(location.search).get('c') || '');
+    if (!m || !GUIDES[m[1]]) { $('doc').innerHTML = '<p>That transcript doesn\'t exist. Pick a chapter from one of the study pages above.</p>'; return; }
+    var guide = m[1], chapter = m[2];
+    $('back').href = guide + '.html'; $('back').textContent = '\u2190 ' + GUIDES[guide];
+
+    // Highlight the guide this chapter belongs to in the shared nav (site-nav.js fills it in first).
+    document.addEventListener('DOMContentLoaded', function() {
+      var a = document.querySelector('.nav-links a[href="' + guide + '.html"]'); if (a) a.className = 'active';
+    });
+
+    // Only the Markdown the transcripts use: headings, paragraphs, nested lists, bold, italics, \\ escapes.
+    function inline(s) {
+      var held = [];
+      return s.replace(/\\([*_\\])/g, function(_, c) { held.push(c); return '\u0000'; })
+        .replace(/&(?!lt;)/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/\u0000/g, function() { return held.shift(); });
+    }
+    function render(md) {
+      var html = '', open = [], h2 = 0;
+      function close(depth) { while (open.length > depth) html += '</li></' + open.pop() + '>'; }
+      md.split('\n').forEach(function(line) {
+        var li = /^( *)(-|(\d+)\.) (.*)$/.exec(line), h = /^(#{1,3}) (.*)$/.exec(line);
+        if (!line.trim()) return;
+        if (li) {
+          var depth = li[1].length / 4 + 1, tag = li[3] ? 'ol' : 'ul';
+          close(depth);
+          if (open.length === depth && open[depth - 1] !== tag) close(depth - 1);
+          if (open.length === depth) html += '</li>';
+          else { open.push(tag); html += '<' + tag + (li[3] && li[3] !== '1' ? ' start="' + li[3] + '"' : '') + '>'; }
+          // "K1.", "a." and "iv." are their own markers, so those rows drop the bullet.
+          html += '<li' + (!li[3] && /^\*\*([KRS]?\d+|[A-Za-z]|[ivx]+)\.\*\* /.test(li[4]) ? ' class="lab"' : '') + '>' + inline(li[4]);
+          return;
+        }
+        close(0);
+        if (h) { var n = h[1].length; html += '<h' + n + (n === 2 ? ' id="s' + (++h2) + '"' : '') + '>' + inline(h[2]) + '</h' + n + '>'; }
+        else html += '<p>' + inline(line) + '</p>';
+      });
+      close(0);
+      return html;
+    }
+
+    fetch(guide + '/text/' + chapter + '.md').then(function(r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function(md) {
+      $('doc').innerHTML = render(md);
+      document.title = $('doc').querySelector('h1').textContent + ' \u2014 DragonBroSY';
+      $('audio').src = guide + '/audio/' + chapter + '.mp3'; $('player').hidden = false;
+      var heads = $('doc').querySelectorAll('h2');
+      heads.forEach(function(h) {
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a); $('tocList').appendChild(li);
+      });
+      $('toc').hidden = heads.length < 3;
+      $('tocList').addEventListener('click', function() { $('toc').open = false; });
+      if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+    }).catch(function() { $('doc').innerHTML = '<p>Couldn\'t load this transcript. Check your connection and refresh.</p>'; });
+
+    // Previous/next come from the study page itself, so new chapters need no change here.
+    fetch(guide + '.html').then(function(r) { return r.text(); }).then(function(t) {
+      var page = new DOMParser().parseFromString(t, 'text/html');
+      var list = Array.from(page.querySelectorAll('a[href^="transcript.html?c="]'), function(a) {
+        return [a.getAttribute('href').split('/')[1], a.closest('.chapter').querySelector('.chapter-title').textContent];
+      });
+      // Multi Study builds its chapters from a CHAPTERS array of ['slug', 'title'] rows.
+      if (!list.length) t.replace(/^\s*\['(\d\w*)', '(.*)'\],?$/gm, function(_, slug, title) { list.push([slug, title]); });
+      var i = list.findIndex(function(c) { return c[0] === chapter; });
+      if (i < 0) return;
+      [[i - 1, '\u2190 ', ''], [i + 1, '', ' \u2192']].forEach(function(p) {
+        var c = list[p[0]]; if (!c) return;
+        var a = document.createElement('a');
+        a.href = 'transcript.html?c=' + guide + '/' + c[0]; a.textContent = p[1] + c[1] + p[2];
+        if (p[0] < i) a.style.marginRight = 'auto';
+        $('pager').appendChild(a);
+      });
+    }).catch(function() {});
+  })();
+  </script>
+</body>
+</html>

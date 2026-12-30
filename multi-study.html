@@ -255,7 +255,7 @@
       <div class="chapter-num">Chapter ${String(i + 1).padStart(2, '0')}</div>
       <div class="chapter-title">${title}</div>
       <audio controls preload="none" src="multi-study/audio/${slug}.mp3"></audio>
-      <div class="chapter-links"><a href="multi-study/text/${slug}.txt" target="_blank">Read transcript</a></div>
+      <div class="chapter-links"><a href="transcript.html?c=multi-study/${slug}">Read transcript</a></div>
     </div>`).join('');
 
     // ---- Flashcards (wording from the ATP Seminole Training Supplement) ----
