@@ -30,6 +30,9 @@
     .main { max-width: 820px; width: 100%; margin: 1.6rem auto; padding: 0 1.1rem; flex: 1; min-width: 0; }
     [hidden] { display: none !important; }
     .back { font-size: 0.76rem; font-weight: 700; color: #1a3a6b; text-decoration: none; }
+    .top { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+    .out { background: none; border: 0; color: #1a3a6b; font-size: 0.76rem; font-weight: 700; padding: 0.5rem 0; }
+    .out:hover { text-decoration: underline; }
     .back:hover { text-decoration: underline; }
     h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 0.35rem 0 1rem; }
     button, select, input { font: inherit; }
@@ -88,7 +91,7 @@
 
 
   <div class="main">
-    <a class="back" href="cfi-study.html">&larr; CFI Study</a>
+    <div class="top"><a class="back" href="cfi-study.html">&larr; CFI Study</a><button class="out" id="signout" hidden>Sign out</button></div>
     <h1>CFI Flashcards</h1>
     <p class="status" id="status" role="status"></p>
 
@@ -146,7 +149,7 @@
     try { saved = Object.assign(saved, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {}
     function save() { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {} }
 
-    function gate(msg) { $('app').hidden = true; $('gate').hidden = false; $('status').textContent = msg || ''; }
+    function gate(msg) { $('app').hidden = true; $('signout').hidden = true; $('gate').hidden = false; $('status').textContent = msg || ''; }
 
     async function get(name) {
       if (!GHAuth.token()) { gate('Your sign-in expired. Sign in again to continue.'); throw new Error('signed out'); }
@@ -264,6 +267,9 @@
     $('topic').addEventListener('change', function() { saved.topic = this.value; save(); rebuild(); });
     $('filter').addEventListener('change', function() { rebuild(); });
     $('search').addEventListener('input', function() { rebuild(current()); });
+    $('signout').addEventListener('click', function() { GHAuth.signOut(); location.reload(); });
+    // Signed in from another tab while this one was waiting.
+    window.addEventListener('storage', function() { if (!$('gate').hidden && GHAuth.token()) location.reload(); });
     $('signin').addEventListener('click', function() { GHAuth.signIn(); });
     document.addEventListener('keydown', function(e) {
       if (e.metaKey || e.ctrlKey || e.altKey || $('app').hidden || $('study').hidden) return;
@@ -277,7 +283,9 @@
     });
 
     async function start() {
-      if (!GHAuth.token()) return gate();
+      var err = GHAuth.lastError();
+      if (!GHAuth.token()) return gate(err && 'Sign-in failed: ' + err);
+      $('signout').hidden = false;
       $('status').textContent = 'Loading cards\u2026';
       var idx;
       try { idx = await get('index'); }
